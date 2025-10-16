@@ -66,6 +66,7 @@ def generate_question(difficulty="medium", ops=None):
 
     return question, answer
 
+# Checks if the users input is correct with the tollerence
 def _is_correct(user_val, correct_val, tol=0.005):
     # tolerant match for floats (e.g., division)
     try:
@@ -73,6 +74,7 @@ def _is_correct(user_val, correct_val, tol=0.005):
     except Exception:
         return False
 
+# This is to start the quiz
 def start_quiz(name, username, get_number_func, history_list,
                num_questions=5, difficulty="medium", ops=None, timed=True):
     print(f"{name}: Starting a {difficulty} quiz with {num_questions} question(s).")
@@ -243,7 +245,7 @@ while True:
         else:
             print(f"{name}: No history yet. Try a calculation first!")
 
-
+    # If the user wants to start the quiz
     elif user_input in ["start quiz", "quiz"]:
         print(f"{name}: what difficulty would you like? Easy, Medium or Hard?")
         difficulty = input(f"{username}: ").strip().lower()
@@ -284,4 +286,4 @@ while True:
         break
     # If user inputs any others
     else:
-        print("Sorry i didnt understand that, What equation would you like to solve?")
+        print("Sorry i didnt understand that, Press H if you need any help.:)")
